@@ -74,6 +74,48 @@ scripts/                     .env, restore do backup e captura de prints (Playwr
    valor anterior e variação.
 3. **Auditoria**: `etl.extraction_log`, `etl.load_log` e `etl.kpi_resultado`.
 
+## Pipeline no Airflow
+
+DAG principal `etl_rh_incremental`: 14 tarefas, `@daily`, `catchup=False`.
+
+```
+criar_estruturas -> extrair (6 tabelas em paralelo) -> carregar_dimensoes (4 em paralelo)
+                 -> carregar_f_remuneracao -> validar_carga -> calcular_kpis
+```
+
+![Grafo da DAG etl_rh_incremental](docs/evidencias/dag_etl_rh_incremental_grafo.png)
+
+DAG `simular_alteracoes_oltp`: altera a origem e dispara a ETL, para demonstrar a carga incremental.
+
+![Grafo da DAG simular_alteracoes_oltp](docs/evidencias/dag_simular_alteracoes_grafo.png)
+
+<details>
+<summary>Mais prints: DAGs cadastradas, grade e histórico de execuções</summary>
+
+![DAGs cadastradas no Airflow](docs/evidencias/dags_cadastradas.png)
+
+![Grade de execuções da DAG etl_rh_incremental](docs/evidencias/dag_etl_rh_incremental_grade.png)
+
+![Histórico de execuções da DAG etl_rh_incremental](docs/evidencias/dag_etl_rh_incremental_execucoes.png)
+
+</details>
+
+## Comprovação da carga incremental
+
+Linhas por tabela de origem na staging (lidas/inseridas/alteradas), extraídas de `etl.extraction_log`:
+
+| Execução | Department | Shift | Employee | Person | DeptHistory | PayHistory |
+|---|---|---|---|---|---|---|
+| 1. Carga inicial | 16/16/0 | 3/3/0 | 290/290/0 | 290/290/0 | 296/296/0 | 316/316/0 |
+| 2. Sem alterações na origem | 0/0/0 | 0/0/0 | 0/0/0 | 0/0/0 | 0/0/0 | 0/0/0 |
+| 3. Após a simulação | 1/1/0 | 0/0/0 | 11/1/10 | 1/1/0 | 3/2/1 | 6/6/0 |
+| 4. Reexecução imediata | 1/0/0 | 0/0/0 | 11/0/0 | 1/0/0 | 3/0/0 | 6/0/0 |
+| 5. Ajuste de hierarquia | 1/0/0 | 0/0/0 | 11/0/1 | 1/0/0 | 3/0/0 | 6/0/0 |
+
+Sem mudanças na origem, nenhuma linha é lida; após a simulação, só as linhas alteradas são
+processadas, e a fato recebe 6 linhas novas sem tocar as outras 316. Logs completos e resultados
+dos KPIs em [docs/evidencias/](docs/evidencias/).
+
 ## Indicadores
 
 | # | Indicador |
