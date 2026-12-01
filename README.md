@@ -25,10 +25,40 @@ Sem PowerShell (Linux/macOS): `cp .env.example .env` e troque as senhas antes de
 O backup `backup/AdventureWorks2025.bak` é o banco de exemplo oficial da Microsoft
 ([sql-server-samples](https://github.com/microsoft/sql-server-samples/releases/tag/adventureworks), licença MIT).
 
-- Airflow: <http://localhost:8080> (modo local, sem login).
-- A DAG `etl_rh_incremental` roda diariamente (`@daily`) e pode ser disparada manualmente.
-- A DAG `simular_alteracoes_oltp` insere/altera dados na origem e dispara a ETL,
-  para demonstrar a carga incremental.
+### Passo a passo
+
+1. **Subir o ambiente** (comandos acima). A primeira subida baixa as imagens e restaura o
+   AdventureWorks; leva alguns minutos. Para acompanhar:
+   ```powershell
+   docker compose ps
+   ```
+   Pronto quando `rh_oltp_mssql`, `rh_dw_postgres` e `rh_airflow_apiserver` estiverem `healthy`
+   e `rh_oltp_restore` e `rh_airflow_init` tiverem saído com código 0.
+2. **Abrir o Airflow** em <http://localhost:8080> (modo local, sem login). Devem aparecer as DAGs
+   `etl_rh_incremental` e `simular_alteracoes_oltp`, ambas ativas.
+3. **Rodar a carga inicial**: na DAG `etl_rh_incremental`, clique em ▶ (*Trigger*). Ela também roda
+   sozinha uma vez por dia (`@daily`). Pela linha de comando:
+   ```powershell
+   docker exec rh_airflow_scheduler airflow dags trigger etl_rh_incremental
+   ```
+4. **Testar o incremental**: dispare `simular_alteracoes_oltp`. Ela altera a origem e dispara a ETL,
+   que deve processar só as linhas alteradas.
+5. **Conferir o resultado no DW**:
+   ```powershell
+   docker exec -it rh_dw_postgres psql -U dw_admin -d dw_rh
+   ```
+   ```sql
+   SELECT run_id, tabela_origem, linhas_lidas, linhas_inseridas, linhas_alteradas
+   FROM etl.extraction_log ORDER BY id DESC LIMIT 12;   -- extrações incrementais
+   SELECT COUNT(*) FROM dw.f_remuneracao;                 -- 316 após a carga inicial
+   SELECT kpi_numero, kpi_titulo, resultado
+   FROM etl.kpi_resultado ORDER BY id DESC LIMIT 10;     -- últimos KPIs
+   ```
+6. **Desligar**: `docker compose down` (mantém os dados). Para recomeçar do zero, apagando
+   os bancos: `docker compose down -v`.
+
+Opcional: os prints de `docs/evidencias/` são gerados por `scripts/capturar_prints.py`
+(Playwright em container; o comando está no cabeçalho do script).
 
 ## Estrutura
 

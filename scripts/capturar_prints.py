@@ -1,6 +1,6 @@
 """Captura prints da interface do Airflow para a documentação (docs/evidencias).
 
-Executado em container Playwright (ver README):
+Executado em container Playwright, com o ambiente no ar, a partir da raiz do projeto:
   docker run --rm --network host -v ${PWD}/docs/evidencias:/out -v ${PWD}/scripts:/scripts \
       mcr.microsoft.com/playwright/python:v1.65.2-noble \
       bash -c "pip install -q playwright==1.65.2 && python /scripts/capturar_prints.py"
