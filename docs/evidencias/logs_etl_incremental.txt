@@ -1,0 +1,113 @@
+== etl.extraction_log ==
+                  run_id                  |              tabela_origem               |      janela_inicio      |       janela_fim        | linhas_lidas | linhas_inseridas | linhas_alteradas 
+------------------------------------------+------------------------------------------+-------------------------+-------------------------+--------------+------------------+------------------
+ manual__2026-11-29T22:43:36.722419+00:00 | HumanResources.Department                |                         | 2026-11-29 22:43:38.588 |           16 |               16 |                0
+ manual__2026-11-29T22:43:36.722419+00:00 | Person.Person                            |                         | 2026-11-29 22:43:38.617 |          290 |              290 |                0
+ manual__2026-11-29T22:43:36.722419+00:00 | HumanResources.Shift                     |                         | 2026-11-29 22:43:38.678 |            3 |                3 |                0
+ manual__2026-11-29T22:43:36.722419+00:00 | HumanResources.Employee                  |                         | 2026-11-29 22:43:38.678 |          290 |              290 |                0
+ manual__2026-11-29T22:43:36.722419+00:00 | HumanResources.EmployeeDepartmentHistory |                         | 2026-11-29 22:43:39.474 |          296 |              296 |                0
+ manual__2026-11-29T22:43:36.722419+00:00 | HumanResources.EmployeePayHistory        |                         | 2026-11-29 22:43:39.478 |          316 |              316 |                0
+ manual__2026-11-29T22:44:05.272312+00:00 | HumanResources.Department                | 2026-11-28 22:43:38.588 | 2026-11-29 22:44:07.821 |            0 |                0 |                0
+ manual__2026-11-29T22:44:05.272312+00:00 | Person.Person                            | 2026-11-28 22:43:38.617 | 2026-11-29 22:44:07.825 |            0 |                0 |                0
+ manual__2026-11-29T22:44:05.272312+00:00 | HumanResources.Employee                  | 2026-11-28 22:43:38.678 | 2026-11-29 22:44:07.888 |            0 |                0 |                0
+ manual__2026-11-29T22:44:05.272312+00:00 | HumanResources.Shift                     | 2026-11-28 22:43:38.678 | 2026-11-29 22:44:07.888 |            0 |                0 |                0
+ manual__2026-11-29T22:44:05.272312+00:00 | HumanResources.EmployeePayHistory        | 2026-11-28 22:43:39.478 | 2026-11-29 22:44:08.793 |            0 |                0 |                0
+ manual__2026-11-29T22:44:05.272312+00:00 | HumanResources.EmployeeDepartmentHistory | 2026-11-28 22:43:39.474 | 2026-11-29 22:44:08.793 |            0 |                0 |                0
+ manual__2026-11-29T22:44:21.726491+00:00 | HumanResources.Shift                     | 2026-11-28 22:44:07.888 | 2026-11-29 22:44:23.827 |            0 |                0 |                0
+ manual__2026-11-29T22:44:21.726491+00:00 | Person.Person                            | 2026-11-28 22:44:07.825 | 2026-11-29 22:44:23.827 |            1 |                1 |                0
+ manual__2026-11-29T22:44:21.726491+00:00 | HumanResources.Department                | 2026-11-28 22:44:07.821 | 2026-11-29 22:44:23.889 |            1 |                1 |                0
+ manual__2026-11-29T22:44:21.726491+00:00 | HumanResources.Employee                  | 2026-11-28 22:44:07.888 | 2026-11-29 22:44:23.889 |           11 |                1 |               10
+ manual__2026-11-29T22:44:21.726491+00:00 | HumanResources.EmployeeDepartmentHistory | 2026-11-28 22:44:08.793 | 2026-11-29 22:44:24.246 |            3 |                2 |                1
+ manual__2026-11-29T22:44:21.726491+00:00 | HumanResources.EmployeePayHistory        | 2026-11-28 22:44:08.793 | 2026-11-29 22:44:24.246 |            6 |                6 |                0
+ manual__2026-11-29T22:44:55.170215+00:00 | HumanResources.Shift                     | 2026-11-28 22:44:23.827 | 2026-11-29 22:44:57.039 |            0 |                0 |                0
+ manual__2026-11-29T22:44:55.170215+00:00 | HumanResources.Employee                  | 2026-11-28 22:44:23.889 | 2026-11-29 22:44:57.039 |           11 |                0 |                0
+ manual__2026-11-29T22:44:55.170215+00:00 | HumanResources.Department                | 2026-11-28 22:44:23.889 | 2026-11-29 22:44:57.096 |            1 |                0 |                0
+ manual__2026-11-29T22:44:55.170215+00:00 | Person.Person                            | 2026-11-28 22:44:23.827 | 2026-11-29 22:44:57.096 |            1 |                0 |                0
+ manual__2026-11-29T22:44:55.170215+00:00 | HumanResources.EmployeePayHistory        | 2026-11-28 22:44:24.246 | 2026-11-29 22:44:58.158 |            6 |                0 |                0
+ manual__2026-11-29T22:44:55.170215+00:00 | HumanResources.EmployeeDepartmentHistory | 2026-11-28 22:44:24.246 | 2026-11-29 22:44:58.158 |            3 |                0 |                0
+ scheduled__2026-11-29T03:00:00+00:00     | HumanResources.Department                | 2026-11-28 22:44:57.096 | 2026-11-29 22:45:17.121 |            1 |                0 |                0
+ scheduled__2026-11-29T03:00:00+00:00     | HumanResources.Shift                     | 2026-11-28 22:44:57.039 | 2026-11-29 22:45:17.125 |            0 |                0 |                0
+ scheduled__2026-11-29T03:00:00+00:00     | HumanResources.Employee                  | 2026-11-28 22:44:57.039 | 2026-11-29 22:45:17.125 |           11 |                0 |                0
+ scheduled__2026-11-29T03:00:00+00:00     | Person.Person                            | 2026-11-28 22:44:57.096 | 2026-11-29 22:45:17.129 |            1 |                0 |                0
+ scheduled__2026-11-29T03:00:00+00:00     | HumanResources.EmployeeDepartmentHistory | 2026-11-28 22:44:58.158 | 2026-11-29 22:45:18.144 |            3 |                0 |                0
+ scheduled__2026-11-29T03:00:00+00:00     | HumanResources.EmployeePayHistory        | 2026-11-28 22:44:58.158 | 2026-11-29 22:45:18.144 |            6 |                0 |                0
+ manual__2026-11-29T22:54:12.278423+00:00 | HumanResources.Department                | 2026-11-28 22:45:17.121 | 2026-11-29 22:54:13.387 |            1 |                0 |                0
+ manual__2026-11-29T22:54:12.278423+00:00 | HumanResources.Employee                  | 2026-11-28 22:45:17.125 | 2026-11-29 22:54:13.387 |           11 |                0 |                0
+ manual__2026-11-29T22:54:12.278423+00:00 | Person.Person                            | 2026-11-28 22:45:17.129 | 2026-11-29 22:54:13.445 |            1 |                0 |                0
+ manual__2026-11-29T22:54:12.278423+00:00 | HumanResources.Shift                     | 2026-11-28 22:45:17.125 | 2026-11-29 22:54:13.445 |            0 |                0 |                0
+ manual__2026-11-29T22:54:12.278423+00:00 | HumanResources.EmployeePayHistory        | 2026-11-28 22:45:18.144 | 2026-11-29 22:54:14.427 |            6 |                0 |                0
+ manual__2026-11-29T22:54:12.278423+00:00 | HumanResources.EmployeeDepartmentHistory | 2026-11-28 22:45:18.144 | 2026-11-29 22:54:14.427 |            3 |                0 |                0
+ manual__2026-11-29T22:54:33.760894+00:00 | HumanResources.EmployeeDepartmentHistory | 2026-11-28 22:54:14.427 | 2026-11-29 22:54:35.684 |            3 |                0 |                0
+ manual__2026-11-29T22:54:33.760894+00:00 | HumanResources.Department                | 2026-11-28 22:54:13.387 | 2026-11-29 22:54:35.689 |            1 |                0 |                0
+ manual__2026-11-29T22:54:33.760894+00:00 | HumanResources.Shift                     | 2026-11-28 22:54:13.445 | 2026-11-29 22:54:35.743 |            0 |                0 |                0
+ manual__2026-11-29T22:54:33.760894+00:00 | HumanResources.Employee                  | 2026-11-28 22:54:13.387 | 2026-11-29 22:54:35.743 |           11 |                0 |                1
+ manual__2026-11-29T22:54:33.760894+00:00 | HumanResources.EmployeePayHistory        | 2026-11-28 22:54:14.427 | 2026-11-29 22:54:36.96  |            6 |                0 |                0
+ manual__2026-11-29T22:54:33.760894+00:00 | Person.Person                            | 2026-11-28 22:54:13.445 | 2026-11-29 22:54:36.964 |            1 |                0 |                0
+(42 rows)
+
+== etl.load_log ==
+                  run_id                  |  tabela_destino   | linhas_inseridas | linhas_alteradas 
+------------------------------------------+-------------------+------------------+------------------
+ manual__2026-11-29T22:43:36.722419+00:00 | dw.d_departamento |               16 |                0
+ manual__2026-11-29T22:43:36.722419+00:00 | dw.d_turno        |                3 |                0
+ manual__2026-11-29T22:43:36.722419+00:00 | dw.d_funcionario  |              290 |                0
+ manual__2026-11-29T22:43:36.722419+00:00 | dw.d_calendario   |             7458 |                0
+ manual__2026-11-29T22:43:36.722419+00:00 | dw.f_remuneracao  |              316 |                0
+ manual__2026-11-29T22:44:05.272312+00:00 | dw.d_turno        |                0 |                0
+ manual__2026-11-29T22:44:05.272312+00:00 | dw.d_departamento |                0 |                0
+ manual__2026-11-29T22:44:05.272312+00:00 | dw.d_funcionario  |                0 |                0
+ manual__2026-11-29T22:44:05.272312+00:00 | dw.d_calendario   |                0 |                0
+ manual__2026-11-29T22:44:05.272312+00:00 | dw.f_remuneracao  |                0 |                0
+ manual__2026-11-29T22:44:21.726491+00:00 | dw.d_departamento |                1 |                0
+ manual__2026-11-29T22:44:21.726491+00:00 | dw.d_turno        |                0 |                0
+ manual__2026-11-29T22:44:21.726491+00:00 | dw.d_funcionario  |                1 |               10
+ manual__2026-11-29T22:44:21.726491+00:00 | dw.d_calendario   |                0 |                0
+ manual__2026-11-29T22:44:21.726491+00:00 | dw.f_remuneracao  |                6 |                0
+ manual__2026-11-29T22:44:55.170215+00:00 | dw.d_turno        |                0 |                0
+ manual__2026-11-29T22:44:55.170215+00:00 | dw.d_departamento |                0 |                0
+ manual__2026-11-29T22:44:55.170215+00:00 | dw.d_funcionario  |                0 |                0
+ manual__2026-11-29T22:44:55.170215+00:00 | dw.d_calendario   |                0 |                0
+ manual__2026-11-29T22:44:55.170215+00:00 | dw.f_remuneracao  |                0 |                0
+ scheduled__2026-11-29T03:00:00+00:00     | dw.d_departamento |                0 |                0
+ scheduled__2026-11-29T03:00:00+00:00     | dw.d_turno        |                0 |                0
+ scheduled__2026-11-29T03:00:00+00:00     | dw.d_funcionario  |                0 |                0
+ scheduled__2026-11-29T03:00:00+00:00     | dw.d_calendario   |                0 |                0
+ scheduled__2026-11-29T03:00:00+00:00     | dw.f_remuneracao  |                0 |                0
+ manual__2026-11-29T22:54:12.278423+00:00 | dw.d_departamento |                0 |                0
+ manual__2026-11-29T22:54:12.278423+00:00 | dw.d_funcionario  |                0 |                0
+ manual__2026-11-29T22:54:12.278423+00:00 | dw.d_turno        |                0 |                0
+ manual__2026-11-29T22:54:12.278423+00:00 | dw.d_calendario   |                0 |                0
+ manual__2026-11-29T22:54:12.278423+00:00 | dw.f_remuneracao  |                0 |                0
+ manual__2026-11-29T22:54:33.760894+00:00 | dw.d_turno        |                0 |                0
+ manual__2026-11-29T22:54:33.760894+00:00 | dw.d_departamento |                0 |                0
+ manual__2026-11-29T22:54:33.760894+00:00 | dw.d_funcionario  |                0 |                1
+ manual__2026-11-29T22:54:33.760894+00:00 | dw.d_calendario   |                0 |                0
+ manual__2026-11-29T22:54:33.760894+00:00 | dw.f_remuneracao  |                0 |                0
+(35 rows)
+
+== etl.watermark ==
+                     tabela                      |      ultimo_watermark      |         atualizado_em         
+-------------------------------------------------+----------------------------+-------------------------------
+ dw.carga.dw.d_calendario                        | 2026-11-29 22:54:37.954555 | 2026-11-29 22:54:37.954555+00
+ dw.carga.dw.d_departamento                      | 2026-11-29 22:54:37.979719 | 2026-11-29 22:54:37.979719+00
+ dw.carga.dw.d_funcionario                       | 2026-11-29 22:54:37.979229 | 2026-11-29 22:54:37.979229+00
+ dw.carga.dw.d_turno                             | 2026-11-29 22:54:37.979834 | 2026-11-29 22:54:37.979834+00
+ dw.carga.dw.f_remuneracao                       | 2026-11-29 22:54:38.464375 | 2026-11-29 22:54:38.464375+00
+ origem.HumanResources.Department                | 2026-11-29 22:54:35.689    | 2026-11-29 22:54:35.687098+00
+ origem.HumanResources.Employee                  | 2026-11-29 22:54:35.743    | 2026-11-29 22:54:35.7422+00
+ origem.HumanResources.EmployeeDepartmentHistory | 2026-11-29 22:54:35.684    | 2026-11-29 22:54:35.68209+00
+ origem.HumanResources.EmployeePayHistory        | 2026-11-29 22:54:36.96     | 2026-11-29 22:54:36.961365+00
+ origem.HumanResources.Shift                     | 2026-11-29 22:54:35.743    | 2026-11-29 22:54:35.743393+00
+ origem.Person.Person                            | 2026-11-29 22:54:36.964    | 2026-11-29 22:54:36.961197+00
+(11 rows)
+
+== contagens do DW ==
+      tabela       | count 
+-------------------+-------
+ dw.f_remuneracao  |   322
+ dw.d_funcionario  |   291
+ dw.d_departamento |    18
+ dw.d_turno        |     4
+ dw.d_calendario   |  7458
+(5 rows)
+

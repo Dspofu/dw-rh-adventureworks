@@ -1,0 +1,552 @@
+KPI 1: Quadro de funcionários ativos
+[
+    {
+        "horistas": 238,
+        "assalariados": 52,
+        "perc_assalariados": "17.93",
+        "funcionarios_ativos": 290
+    }
+]
+
+KPI 2: Custo anual estimado da folha
+[
+    {
+        "valor_hora_medio": "18.19",
+        "salario_anual_medio": "37831.57",
+        "folha_anual_estimada": "10971156.34"
+    }
+]
+
+KPI 3: Valor-hora médio vigente por departamento
+[
+    {
+        "grupo": "Executive General and Administration",
+        "departamento": "Executive",
+        "funcionarios": 1,
+        "valor_hora_medio": "125.50",
+        "folha_anual_estimada": "261040.00"
+    },
+    {
+        "grupo": "Research and Development",
+        "departamento": "Research and Development",
+        "funcionarios": 4,
+        "valor_hora_medio": "43.67",
+        "folha_anual_estimada": "363360.18"
+    },
+    {
+        "grupo": "Research and Development",
+        "departamento": "Engineering",
+        "funcionarios": 6,
+        "valor_hora_medio": "40.14",
+        "folha_anual_estimada": "500999.82"
+    },
+    {
+        "grupo": "Executive General and Administration",
+        "departamento": "Information Services",
+        "funcionarios": 10,
+        "valor_hora_medio": "34.16",
+        "folha_anual_estimada": "710499.48"
+    },
+    {
+        "grupo": "Sales and Marketing",
+        "departamento": "Sales",
+        "funcionarios": 18,
+        "valor_hora_medio": "29.97",
+        "folha_anual_estimada": "1122149.57"
+    },
+    {
+        "grupo": "Executive General and Administration",
+        "departamento": "Finance",
+        "funcionarios": 11,
+        "valor_hora_medio": "27.22",
+        "folha_anual_estimada": "622849.97"
+    },
+    {
+        "grupo": "Research and Development",
+        "departamento": "Tool Design",
+        "funcionarios": 4,
+        "valor_hora_medio": "27.17",
+        "folha_anual_estimada": "226080.20"
+    },
+    {
+        "grupo": "Manufacturing",
+        "departamento": "Production Control",
+        "funcionarios": 6,
+        "valor_hora_medio": "18.68",
+        "folha_anual_estimada": "233119.96"
+    },
+    {
+        "grupo": "Executive General and Administration",
+        "departamento": "Human Resources",
+        "funcionarios": 6,
+        "valor_hora_medio": "18.02",
+        "folha_anual_estimada": "224949.71"
+    },
+    {
+        "grupo": "Quality Assurance",
+        "departamento": "Quality Assurance",
+        "funcionarios": 7,
+        "valor_hora_medio": "17.54",
+        "folha_anual_estimada": "255399.87"
+    },
+    {
+        "grupo": "Inventory Management",
+        "departamento": "Purchasing",
+        "funcionarios": 11,
+        "valor_hora_medio": "17.27",
+        "folha_anual_estimada": "395039.46"
+    },
+    {
+        "grupo": "Sales and Marketing",
+        "departamento": "Marketing",
+        "funcionarios": 9,
+        "valor_hora_medio": "16.67",
+        "folha_anual_estimada": "312000.01"
+    },
+    {
+        "grupo": "Quality Assurance",
+        "departamento": "Document Control",
+        "funcionarios": 5,
+        "valor_hora_medio": "14.39",
+        "folha_anual_estimada": "149639.98"
+    },
+    {
+        "grupo": "Manufacturing",
+        "departamento": "Production",
+        "funcionarios": 179,
+        "valor_hora_medio": "14.15",
+        "folha_anual_estimada": "5268607.97"
+    },
+    {
+        "grupo": "Executive General and Administration",
+        "departamento": "Facilities and Maintenance",
+        "funcionarios": 7,
+        "valor_hora_medio": "13.03",
+        "folha_anual_estimada": "189740.10"
+    },
+    {
+        "grupo": "Inventory Management",
+        "departamento": "Shipping and Receiving",
+        "funcionarios": 6,
+        "valor_hora_medio": "10.87",
+        "folha_anual_estimada": "135680.06"
+    }
+]
+
+KPI 4: Equidade salarial por gênero e nível organizacional
+[
+    {
+        "qtd_feminino": 0,
+        "qtd_masculino": 1,
+        "valor_hora_feminino": null,
+        "nivel_organizacional": 0,
+        "valor_hora_masculino": "125.50",
+        "diferenca_perc_fem_vs_masc": null
+    },
+    {
+        "qtd_feminino": 3,
+        "qtd_masculino": 3,
+        "valor_hora_feminino": "58.01",
+        "nivel_organizacional": 1,
+        "valor_hora_masculino": "64.58",
+        "diferenca_perc_fem_vs_masc": "-10.17"
+    },
+    {
+        "qtd_feminino": 10,
+        "qtd_masculino": 17,
+        "valor_hora_feminino": "26.87",
+        "nivel_organizacional": 2,
+        "valor_hora_masculino": "28.06",
+        "diferenca_perc_fem_vs_masc": "-4.24"
+    },
+    {
+        "qtd_feminino": 20,
+        "qtd_masculino": 46,
+        "valor_hora_feminino": "24.19",
+        "nivel_organizacional": 3,
+        "valor_hora_masculino": "23.57",
+        "diferenca_perc_fem_vs_masc": "2.65"
+    },
+    {
+        "qtd_feminino": 51,
+        "qtd_masculino": 139,
+        "valor_hora_feminino": "13.50",
+        "nivel_organizacional": 4,
+        "valor_hora_masculino": "12.80",
+        "diferenca_perc_fem_vs_masc": "5.50"
+    }
+]
+
+KPI 5: Distribuição do quadro por turno
+[
+    {
+        "turno": "Day",
+        "hora_fim": "15:00:00",
+        "hora_inicio": "07:00:00",
+        "perc_quadro": "60.69",
+        "funcionarios": 176,
+        "valor_hora_medio": "20.94"
+    },
+    {
+        "turno": "Evening",
+        "hora_fim": "23:00:00",
+        "hora_inicio": "15:00:00",
+        "perc_quadro": "21.38",
+        "funcionarios": 62,
+        "valor_hora_medio": "14.00"
+    },
+    {
+        "turno": "Night",
+        "hora_fim": "07:00:00",
+        "hora_inicio": "23:00:00",
+        "perc_quadro": "17.93",
+        "funcionarios": 52,
+        "valor_hora_medio": "13.86"
+    }
+]
+
+KPI 6: Evolução anual de admissões e reajustes
+[
+    {
+        "ano": 2006,
+        "reajustes": 0,
+        "registros_admissao": 1,
+        "eventos_remuneracao": 1,
+        "reajuste_medio_perc": null
+    },
+    {
+        "ano": 2007,
+        "reajustes": 0,
+        "registros_admissao": 6,
+        "eventos_remuneracao": 6,
+        "reajuste_medio_perc": null
+    },
+    {
+        "ano": 2008,
+        "reajustes": 0,
+        "registros_admissao": 75,
+        "eventos_remuneracao": 75,
+        "reajuste_medio_perc": null
+    },
+    {
+        "ano": 2009,
+        "reajustes": 1,
+        "registros_admissao": 147,
+        "eventos_remuneracao": 148,
+        "reajuste_medio_perc": "19.79"
+    },
+    {
+        "ano": 2010,
+        "reajustes": 1,
+        "registros_admissao": 38,
+        "eventos_remuneracao": 39,
+        "reajuste_medio_perc": "175.17"
+    },
+    {
+        "ano": 2011,
+        "reajustes": 12,
+        "registros_admissao": 16,
+        "eventos_remuneracao": 28,
+        "reajuste_medio_perc": "26.61"
+    },
+    {
+        "ano": 2012,
+        "reajustes": 4,
+        "registros_admissao": 4,
+        "eventos_remuneracao": 8,
+        "reajuste_medio_perc": "26.51"
+    },
+    {
+        "ano": 2013,
+        "reajustes": 8,
+        "registros_admissao": 3,
+        "eventos_remuneracao": 11,
+        "reajuste_medio_perc": "31.62"
+    }
+]
+
+KPI 7: Taxa de funcionários reajustados por departamento
+[
+    {
+        "departamento": "Tool Design",
+        "funcionarios": 4,
+        "taxa_reajuste_perc": "25.00",
+        "funcionarios_reajustados": 1,
+        "ganho_medio_acumulado_perc": "246.24"
+    },
+    {
+        "departamento": "Production Control",
+        "funcionarios": 6,
+        "taxa_reajuste_perc": "16.67",
+        "funcionarios_reajustados": 1,
+        "ganho_medio_acumulado_perc": "85.61"
+    },
+    {
+        "departamento": "Quality Assurance",
+        "funcionarios": 7,
+        "taxa_reajuste_perc": "14.29",
+        "funcionarios_reajustados": 1,
+        "ganho_medio_acumulado_perc": "204.26"
+    },
+    {
+        "departamento": "Marketing",
+        "funcionarios": 9,
+        "taxa_reajuste_perc": "11.11",
+        "funcionarios_reajustados": 1,
+        "ganho_medio_acumulado_perc": "56.25"
+    },
+    {
+        "departamento": "Finance",
+        "funcionarios": 11,
+        "taxa_reajuste_perc": "9.09",
+        "funcionarios_reajustados": 1,
+        "ganho_medio_acumulado_perc": "53.86"
+    },
+    {
+        "departamento": "Production",
+        "funcionarios": 179,
+        "taxa_reajuste_perc": "4.47",
+        "funcionarios_reajustados": 8,
+        "ganho_medio_acumulado_perc": "45.48"
+    },
+    {
+        "departamento": "Document Control",
+        "funcionarios": 5,
+        "taxa_reajuste_perc": "0.00",
+        "funcionarios_reajustados": 0,
+        "ganho_medio_acumulado_perc": null
+    },
+    {
+        "departamento": "Engineering",
+        "funcionarios": 6,
+        "taxa_reajuste_perc": "0.00",
+        "funcionarios_reajustados": 0,
+        "ganho_medio_acumulado_perc": null
+    },
+    {
+        "departamento": "Executive",
+        "funcionarios": 1,
+        "taxa_reajuste_perc": "0.00",
+        "funcionarios_reajustados": 0,
+        "ganho_medio_acumulado_perc": null
+    },
+    {
+        "departamento": "Facilities and Maintenance",
+        "funcionarios": 7,
+        "taxa_reajuste_perc": "0.00",
+        "funcionarios_reajustados": 0,
+        "ganho_medio_acumulado_perc": null
+    },
+    {
+        "departamento": "Human Resources",
+        "funcionarios": 6,
+        "taxa_reajuste_perc": "0.00",
+        "funcionarios_reajustados": 0,
+        "ganho_medio_acumulado_perc": null
+    },
+    {
+        "departamento": "Information Services",
+        "funcionarios": 10,
+        "taxa_reajuste_perc": "0.00",
+        "funcionarios_reajustados": 0,
+        "ganho_medio_acumulado_perc": null
+    },
+    {
+        "departamento": "Purchasing",
+        "funcionarios": 11,
+        "taxa_reajuste_perc": "0.00",
+        "funcionarios_reajustados": 0,
+        "ganho_medio_acumulado_perc": null
+    },
+    {
+        "departamento": "Research and Development",
+        "funcionarios": 4,
+        "taxa_reajuste_perc": "0.00",
+        "funcionarios_reajustados": 0,
+        "ganho_medio_acumulado_perc": null
+    },
+    {
+        "departamento": "Sales",
+        "funcionarios": 18,
+        "taxa_reajuste_perc": "0.00",
+        "funcionarios_reajustados": 0,
+        "ganho_medio_acumulado_perc": null
+    },
+    {
+        "departamento": "Shipping and Receiving",
+        "funcionarios": 6,
+        "taxa_reajuste_perc": "0.00",
+        "funcionarios_reajustados": 0,
+        "ganho_medio_acumulado_perc": null
+    }
+]
+
+KPI 8: Tempo médio de casa por grupo de departamento
+[
+    {
+        "grupo": "Research and Development",
+        "funcionarios": 14,
+        "anos_medios_casa": "17.7",
+        "admissao_mais_antiga": "2007-11-11",
+        "admissao_mais_recente": "2011-01-18"
+    },
+    {
+        "grupo": "Manufacturing",
+        "funcionarios": 185,
+        "anos_medios_casa": "17.7",
+        "admissao_mais_antiga": "2006-06-30",
+        "admissao_mais_recente": "2010-03-10"
+    },
+    {
+        "grupo": "Executive General and Administration",
+        "funcionarios": 35,
+        "anos_medios_casa": "17.7",
+        "admissao_mais_antiga": "2008-12-04",
+        "admissao_mais_recente": "2010-03-07"
+    },
+    {
+        "grupo": "Quality Assurance",
+        "funcionarios": 12,
+        "anos_medios_casa": "17.6",
+        "admissao_mais_antiga": "2008-12-09",
+        "admissao_mais_recente": "2011-02-25"
+    },
+    {
+        "grupo": "Inventory Management",
+        "funcionarios": 17,
+        "anos_medios_casa": "17.2",
+        "admissao_mais_antiga": "2008-12-07",
+        "admissao_mais_recente": "2010-12-25"
+    },
+    {
+        "grupo": "Sales and Marketing",
+        "funcionarios": 27,
+        "anos_medios_casa": "15.8",
+        "admissao_mais_antiga": "2007-01-26",
+        "admissao_mais_recente": "2013-05-30"
+    }
+]
+
+KPI 9: Saldo médio de férias e licença médica por nível organizacional
+[
+    {
+        "funcionarios": 1,
+        "media_horas_ferias": "99.0",
+        "media_horas_licenca": "69.0",
+        "nivel_organizacional": 0,
+        "passivo_ferias_estimado": "12424.50"
+    },
+    {
+        "funcionarios": 6,
+        "media_horas_ferias": "30.0",
+        "media_horas_licenca": "34.8",
+        "nivel_organizacional": 1,
+        "passivo_ferias_estimado": "10950.48"
+    },
+    {
+        "funcionarios": 27,
+        "media_horas_ferias": "51.1",
+        "media_horas_licenca": "45.3",
+        "nivel_organizacional": 2,
+        "passivo_ferias_estimado": "36550.13"
+    },
+    {
+        "funcionarios": 66,
+        "media_horas_ferias": "53.0",
+        "media_horas_licenca": "46.8",
+        "nivel_organizacional": 3,
+        "passivo_ferias_estimado": "81175.51"
+    },
+    {
+        "funcionarios": 190,
+        "media_horas_ferias": "50.1",
+        "media_horas_licenca": "45.0",
+        "nivel_organizacional": 4,
+        "passivo_ferias_estimado": "121359.29"
+    }
+]
+
+KPI 10: Concentração da folha (curva de Pareto por decil salarial)
+[
+    {
+        "decil": 1,
+        "perc_folha": "25.36",
+        "funcionarios": 29,
+        "maior_salario_anual": "261040.00",
+        "menor_salario_anual": "60000.10",
+        "perc_folha_acumulado": "25.36"
+    },
+    {
+        "decil": 2,
+        "perc_folha": "14.10",
+        "funcionarios": 29,
+        "maior_salario_anual": "60000.10",
+        "menor_salario_anual": "52000.00",
+        "perc_folha_acumulado": "39.46"
+    },
+    {
+        "decil": 3,
+        "perc_folha": "12.10",
+        "funcionarios": 29,
+        "maior_salario_anual": "52000.00",
+        "menor_salario_anual": "37999.94",
+        "perc_folha_acumulado": "51.56"
+    },
+    {
+        "decil": 4,
+        "perc_folha": "9.03",
+        "funcionarios": 29,
+        "maior_salario_anual": "37999.94",
+        "menor_salario_anual": "31200.00",
+        "perc_folha_acumulado": "60.59"
+    },
+    {
+        "decil": 5,
+        "perc_folha": "8.00",
+        "funcionarios": 29,
+        "maior_salario_anual": "31200.00",
+        "menor_salario_anual": "29120.00",
+        "perc_folha_acumulado": "68.59"
+    },
+    {
+        "decil": 6,
+        "perc_folha": "7.54",
+        "funcionarios": 29,
+        "maior_salario_anual": "29120.00",
+        "menor_salario_anual": "27976.00",
+        "perc_folha_acumulado": "76.13"
+    },
+    {
+        "decil": 7,
+        "perc_folha": "6.97",
+        "funcionarios": 29,
+        "maior_salario_anual": "27976.00",
+        "menor_salario_anual": "25896.00",
+        "perc_folha_acumulado": "83.10"
+    },
+    {
+        "decil": 8,
+        "perc_folha": "6.19",
+        "funcionarios": 29,
+        "maior_salario_anual": "25896.00",
+        "menor_salario_anual": "22880.00",
+        "perc_folha_acumulado": "89.29"
+    },
+    {
+        "decil": 9,
+        "perc_folha": "5.54",
+        "funcionarios": 29,
+        "maior_salario_anual": "22880.00",
+        "menor_salario_anual": "19760.00",
+        "perc_folha_acumulado": "94.82"
+    },
+    {
+        "decil": 10,
+        "perc_folha": "5.18",
+        "funcionarios": 29,
+        "maior_salario_anual": "19760.00",
+        "menor_salario_anual": "18720.00",
+        "perc_folha_acumulado": "100.00"
+    }
+]
+

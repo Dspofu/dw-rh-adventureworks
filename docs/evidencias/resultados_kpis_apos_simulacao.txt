@@ -1,0 +1,266 @@
+SELECT COUNT(*)                                          AS funcionarios_ativos,
+       COUNT(*) FILTER (WHERE d.assalariado)             AS assalariados,
+       COUNT(*) FILTER (WHERE NOT d.assalariado)         AS horistas,
+       ROUND(100.0 * COUNT(*) FILTER (WHERE d.assalariado) / NULLIF(COUNT(*), 0), 2) AS perc_assalariados
+FROM (SELECT DISTINCT sk_funcionario FROM dw.f_remuneracao) f
+JOIN dw.d_funcionario d USING (sk_funcionario)
+WHERE d.ativo;
+ funcionarios_ativos | assalariados | horistas | perc_assalariados 
+---------------------+--------------+----------+-------------------
+                 291 |           53 |      238 |             18.21
+(1 row)
+
+WITH vigente AS (
+    SELECT DISTINCT ON (sk_funcionario) *
+    FROM dw.f_remuneracao
+    ORDER BY sk_funcionario, data_alteracao DESC
+)
+SELECT SUM(v.salario_anual_estimado)            AS folha_anual_estimada,
+       ROUND(AVG(v.salario_anual_estimado), 2)  AS salario_anual_medio,
+       ROUND(AVG(v.valor_hora), 2)              AS valor_hora_medio
+FROM vigente v
+JOIN dw.d_funcionario d USING (sk_funcionario)
+WHERE d.ativo;
+ folha_anual_estimada | salario_anual_medio | valor_hora_medio 
+----------------------+---------------------+------------------
+          11070953.08 |            38044.51 |            18.29
+(1 row)
+
+WITH vigente AS (
+    SELECT DISTINCT ON (sk_funcionario) *
+    FROM dw.f_remuneracao
+    ORDER BY sk_funcionario, data_alteracao DESC
+)
+SELECT dp.grupo, dp.nome AS departamento,
+       COUNT(*)                     AS funcionarios,
+       ROUND(AVG(v.valor_hora), 2)  AS valor_hora_medio,
+       SUM(v.salario_anual_estimado) AS folha_anual_estimada
+FROM vigente v
+JOIN dw.d_departamento dp USING (sk_departamento)
+JOIN dw.d_funcionario d   USING (sk_funcionario)
+WHERE d.ativo
+GROUP BY dp.grupo, dp.nome
+ORDER BY valor_hora_medio DESC, dp.nome;
+                grupo                 |        departamento        | funcionarios | valor_hora_medio | folha_anual_estimada 
+--------------------------------------+----------------------------+--------------+------------------+----------------------
+ Executive General and Administration | Executive                  |            1 |           125.50 |            261040.00
+ Research and Development             | Research and Development   |            4 |            44.52 |            370430.52
+ Research and Development             | Engineering                |            6 |            40.14 |            500999.82
+ Research and Development             | Data Analytics             |            1 |            38.50 |             80080.00
+ Executive General and Administration | Information Services       |           10 |            34.16 |            710499.48
+ Sales and Marketing                  | Sales                      |           18 |            29.97 |           1122149.57
+ Executive General and Administration | Finance                    |           11 |            27.22 |            622849.97
+ Research and Development             | Tool Design                |            4 |            27.17 |            226080.20
+ Manufacturing                        | Production Control         |            6 |            18.68 |            233119.96
+ Executive General and Administration | Human Resources            |            6 |            18.02 |            224949.71
+ Quality Assurance                    | Quality Assurance          |            7 |            17.54 |            255399.87
+ Inventory Management                 | Purchasing                 |           11 |            17.27 |            395039.46
+ Sales and Marketing                  | Marketing                  |            9 |            16.67 |            312000.01
+ Quality Assurance                    | Document Control           |            5 |            14.39 |            149639.98
+ Manufacturing                        | Production                 |          179 |            14.18 |           5281254.37
+ Executive General and Administration | Facilities and Maintenance |            7 |            13.03 |            189740.10
+ Inventory Management                 | Shipping and Receiving     |            6 |            10.87 |            135680.06
+(17 rows)
+
+WITH vigente AS (
+    SELECT DISTINCT ON (sk_funcionario) *
+    FROM dw.f_remuneracao
+    ORDER BY sk_funcionario, data_alteracao DESC
+),
+base AS (
+    SELECT d.nivel_organizacional, d.genero, v.valor_hora
+    FROM vigente v JOIN dw.d_funcionario d USING (sk_funcionario)
+    WHERE d.ativo
+)
+SELECT nivel_organizacional,
+       COUNT(*) FILTER (WHERE genero = 'Feminino')                    AS qtd_feminino,
+       COUNT(*) FILTER (WHERE genero = 'Masculino')                   AS qtd_masculino,
+       ROUND(AVG(valor_hora) FILTER (WHERE genero = 'Feminino'), 2)   AS valor_hora_feminino,
+       ROUND(AVG(valor_hora) FILTER (WHERE genero = 'Masculino'), 2)  AS valor_hora_masculino,
+       ROUND(100 * (AVG(valor_hora) FILTER (WHERE genero = 'Feminino')
+              / NULLIF(AVG(valor_hora) FILTER (WHERE genero = 'Masculino'), 0) - 1), 2) AS diferenca_perc_fem_vs_masc
+FROM base
+GROUP BY nivel_organizacional
+ORDER BY nivel_organizacional;
+ nivel_organizacional | qtd_feminino | qtd_masculino | valor_hora_feminino | valor_hora_masculino | diferenca_perc_fem_vs_masc 
+----------------------+--------------+---------------+---------------------+----------------------+----------------------------
+                    0 |            0 |             1 |                     |               125.50 |                           
+                    1 |            3 |             3 |               58.01 |                64.58 |                     -10.17
+                    2 |           10 |            17 |               26.87 |                28.06 |                      -4.24
+                    3 |           20 |            46 |               24.29 |                23.61 |                       2.89
+                    4 |           51 |           139 |               13.52 |                12.83 |                       5.36
+                    5 |            1 |             0 |               38.50 |                      |                           
+(6 rows)
+
+WITH vigente AS (
+    SELECT DISTINCT ON (sk_funcionario) *
+    FROM dw.f_remuneracao
+    ORDER BY sk_funcionario, data_alteracao DESC
+)
+SELECT t.nome AS turno, t.hora_inicio, t.hora_fim,
+       COUNT(*) AS funcionarios,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS perc_quadro,
+       ROUND(AVG(v.valor_hora), 2) AS valor_hora_medio
+FROM vigente v
+JOIN dw.d_turno t       USING (sk_turno)
+JOIN dw.d_funcionario d USING (sk_funcionario)
+WHERE d.ativo
+GROUP BY t.nome, t.hora_inicio, t.hora_fim
+ORDER BY funcionarios DESC;
+  turno  | hora_inicio | hora_fim | funcionarios | perc_quadro | valor_hora_medio 
+---------+-------------+----------+--------------+-------------+------------------
+ Day     | 07:00:00    | 15:00:00 |          177 |       60.82 |            21.08
+ Evening | 15:00:00    | 23:00:00 |           62 |       21.31 |            14.01
+ Night   | 23:00:00    | 07:00:00 |           52 |       17.87 |            13.90
+(3 rows)
+
+SELECT c.ano,
+       COUNT(*)                                    AS eventos_remuneracao,
+       COUNT(*) FILTER (WHERE f.eh_reajuste = 0)   AS registros_admissao,
+       COUNT(*) FILTER (WHERE f.eh_reajuste = 1)   AS reajustes,
+       ROUND(AVG(f.variacao_percentual) FILTER (WHERE f.eh_reajuste = 1), 2) AS reajuste_medio_perc
+FROM dw.f_remuneracao f
+JOIN dw.d_calendario c ON c.sk_data = f.sk_data_alteracao
+GROUP BY c.ano
+ORDER BY c.ano;
+ ano  | eventos_remuneracao | registros_admissao | reajustes | reajuste_medio_perc 
+------+---------------------+--------------------+-----------+---------------------
+ 2006 |                   1 |                  1 |         0 |                    
+ 2007 |                   6 |                  6 |         0 |                    
+ 2008 |                  75 |                 75 |         0 |                    
+ 2009 |                 148 |                147 |         1 |               19.79
+ 2010 |                  39 |                 38 |         1 |              175.17
+ 2011 |                  28 |                 16 |        12 |               26.61
+ 2012 |                   8 |                  4 |         4 |               26.51
+ 2013 |                  11 |                  3 |         8 |               31.62
+ 2026 |                   6 |                  1 |         5 |                8.00
+(9 rows)
+
+WITH por_funcionario AS (
+    SELECT DISTINCT ON (f.sk_funcionario)
+           f.sk_funcionario, f.sk_departamento,
+           MAX(f.eh_reajuste) OVER w AS teve_reajuste,
+           FIRST_VALUE(f.valor_hora) OVER w AS valor_inicial,
+           LAST_VALUE(f.valor_hora)  OVER w AS valor_atual
+    FROM dw.f_remuneracao f
+    WINDOW w AS (PARTITION BY f.sk_funcionario ORDER BY f.data_alteracao
+                 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
+    ORDER BY f.sk_funcionario, f.data_alteracao DESC
+)
+SELECT dp.nome AS departamento,
+       COUNT(*) AS funcionarios,
+       SUM(p.teve_reajuste) AS funcionarios_reajustados,
+       ROUND(100.0 * SUM(p.teve_reajuste) / COUNT(*), 2) AS taxa_reajuste_perc,
+       ROUND(AVG(100 * (p.valor_atual / p.valor_inicial - 1)) FILTER (WHERE p.teve_reajuste = 1), 2)
+           AS ganho_medio_acumulado_perc
+FROM por_funcionario p
+JOIN dw.d_departamento dp USING (sk_departamento)
+GROUP BY dp.nome
+ORDER BY taxa_reajuste_perc DESC, dp.nome;
+        departamento        | funcionarios | funcionarios_reajustados | taxa_reajuste_perc | ganho_medio_acumulado_perc 
+----------------------------+--------------+--------------------------+--------------------+----------------------------
+ Research and Development   |            4 |                        1 |              25.00 |                       8.00
+ Tool Design                |            4 |                        1 |              25.00 |                     246.24
+ Production Control         |            6 |                        1 |              16.67 |                      85.61
+ Quality Assurance          |            7 |                        1 |              14.29 |                     204.26
+ Marketing                  |            9 |                        1 |              11.11 |                      56.25
+ Finance                    |           11 |                        1 |               9.09 |                      53.86
+ Production                 |          179 |                       12 |               6.70 |                      32.98
+ Data Analytics             |            1 |                        0 |               0.00 |                           
+ Document Control           |            5 |                        0 |               0.00 |                           
+ Engineering                |            6 |                        0 |               0.00 |                           
+ Executive                  |            1 |                        0 |               0.00 |                           
+ Facilities and Maintenance |            7 |                        0 |               0.00 |                           
+ Human Resources            |            6 |                        0 |               0.00 |                           
+ Information Services       |           10 |                        0 |               0.00 |                           
+ Purchasing                 |           11 |                        0 |               0.00 |                           
+ Sales                      |           18 |                        0 |               0.00 |                           
+ Shipping and Receiving     |            6 |                        0 |               0.00 |                           
+(17 rows)
+
+WITH vigente AS (
+    SELECT DISTINCT ON (sk_funcionario) *
+    FROM dw.f_remuneracao
+    ORDER BY sk_funcionario, data_alteracao DESC
+)
+SELECT dp.grupo,
+       COUNT(*) AS funcionarios,
+       ROUND(AVG(EXTRACT(EPOCH FROM AGE(CURRENT_DATE, d.data_admissao)) / 31557600)::numeric, 1) AS anos_medios_casa,
+       MIN(d.data_admissao) AS admissao_mais_antiga,
+       MAX(d.data_admissao) AS admissao_mais_recente
+FROM vigente v
+JOIN dw.d_funcionario d   USING (sk_funcionario)
+JOIN dw.d_departamento dp USING (sk_departamento)
+WHERE d.ativo
+GROUP BY dp.grupo
+ORDER BY anos_medios_casa DESC;
+                grupo                 | funcionarios | anos_medios_casa | admissao_mais_antiga | admissao_mais_recente 
+--------------------------------------+--------------+------------------+----------------------+-----------------------
+ Executive General and Administration |           35 |             17.7 | 2008-12-04           | 2010-03-07
+ Manufacturing                        |          185 |             17.7 | 2006-06-30           | 2010-03-10
+ Quality Assurance                    |           12 |             17.6 | 2008-12-09           | 2011-02-25
+ Inventory Management                 |           17 |             17.2 | 2008-12-07           | 2010-12-25
+ Research and Development             |           15 |             16.6 | 2007-11-11           | 2026-11-29
+ Sales and Marketing                  |           27 |             15.8 | 2007-01-26           | 2013-05-30
+(6 rows)
+
+WITH vigente AS (
+    SELECT DISTINCT ON (sk_funcionario) *
+    FROM dw.f_remuneracao
+    ORDER BY sk_funcionario, data_alteracao DESC
+)
+SELECT d.nivel_organizacional,
+       COUNT(*) AS funcionarios,
+       ROUND(AVG(d.horas_ferias), 1)          AS media_horas_ferias,
+       ROUND(AVG(d.horas_licenca_medica), 1)  AS media_horas_licenca,
+       ROUND(SUM(d.horas_ferias * v.valor_hora), 2) AS passivo_ferias_estimado
+FROM vigente v
+JOIN dw.d_funcionario d USING (sk_funcionario)
+WHERE d.ativo
+GROUP BY d.nivel_organizacional
+ORDER BY d.nivel_organizacional;
+ nivel_organizacional | funcionarios | media_horas_ferias | media_horas_licenca | passivo_ferias_estimado 
+----------------------+--------------+--------------------+---------------------+-------------------------
+                    0 |            1 |               99.0 |                69.0 |                12424.50
+                    1 |            6 |               30.0 |                34.8 |                10950.48
+                    2 |           27 |               51.1 |                45.3 |                36550.13
+                    3 |           66 |               53.2 |                46.8 |                81687.51
+                    4 |          190 |               50.5 |                45.0 |               122490.00
+                    5 |            1 |                0.0 |                 0.0 |                    0.00
+(6 rows)
+
+WITH vigente AS (
+    SELECT DISTINCT ON (sk_funcionario) *
+    FROM dw.f_remuneracao
+    ORDER BY sk_funcionario, data_alteracao DESC
+),
+decis AS (
+    SELECT v.salario_anual_estimado,
+           NTILE(10) OVER (ORDER BY v.salario_anual_estimado DESC) AS decil
+    FROM vigente v JOIN dw.d_funcionario d USING (sk_funcionario)
+    WHERE d.ativo
+)
+SELECT decil,
+       COUNT(*) AS funcionarios,
+       ROUND(MIN(salario_anual_estimado), 2) AS menor_salario_anual,
+       ROUND(MAX(salario_anual_estimado), 2) AS maior_salario_anual,
+       ROUND(100 * SUM(salario_anual_estimado) / SUM(SUM(salario_anual_estimado)) OVER (), 2) AS perc_folha,
+       ROUND(100 * SUM(SUM(salario_anual_estimado)) OVER (ORDER BY decil)
+                 / SUM(SUM(salario_anual_estimado)) OVER (), 2) AS perc_folha_acumulado
+FROM decis
+GROUP BY decil
+ORDER BY decil;
+ decil | funcionarios | menor_salario_anual | maior_salario_anual | perc_folha | perc_folha_acumulado 
+-------+--------------+---------------------+---------------------+------------+----------------------
+     1 |           30 |            60000.10 |           261040.00 |      25.92 |                25.92
+     2 |           29 |            52000.00 |            60000.10 |      14.04 |                39.97
+     3 |           29 |            37999.94 |            52000.00 |      11.99 |                51.95
+     4 |           29 |            31200.00 |            37999.94 |       8.97 |                60.93
+     5 |           29 |            29120.00 |            31200.00 |       7.93 |                68.86
+     6 |           29 |            27976.00 |            29120.00 |       7.47 |                76.33
+     7 |           29 |            25896.00 |            27976.00 |       6.91 |                83.24
+     8 |           29 |            22880.00 |            25896.00 |       6.15 |                89.38
+     9 |           29 |            19760.00 |            22880.00 |       5.49 |                94.87
+    10 |           29 |            18720.00 |            19760.00 |       5.13 |               100.00
+(10 rows)
+

@@ -1,0 +1,27 @@
+# Segredos (gere com scripts/configurar_ambiente.ps1 ou copie .env.example)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Airflow / execução local
+logs/
+airflow/logs/
+plugins/
+*.log
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos temporários do Word/LibreOffice
+~$*
+.~lock.*#

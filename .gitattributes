@@ -1,0 +1,15 @@
+# Normaliza finais de linha; scripts executados dentro dos containers Linux precisam de LF
+* text=auto
+*.sh   text eol=lf
+*.sql  text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+*.puml text eol=lf
+Dockerfile text eol=lf
+*.ps1  text eol=crlf
+
+# Binários
+*.bak  binary
+*.png  binary
+*.docx binary
+*.pdf  binary

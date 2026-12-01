@@ -1,0 +1,98 @@
+@startuml modelo_estrela
+' Modelo estrela de Remuneração de RH — Data Warehouse AdventureWorks
+skinparam dpi 200
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam class {
+  BorderColor #333333
+  ArrowColor #555555
+  BackgroundColor<<fato>> #FFE9C7
+  BackgroundColor<<dimensao>> #E3EEFA
+}
+hide circle
+hide methods
+
+entity "dw.d_funcionario" as fun <<dimensao>> {
+  **sk_funcionario** : SERIAL <<PK>>
+  --
+  business_entity_id : INT <<U>>
+  nome_completo : VARCHAR(160)
+  login : VARCHAR(256)
+  cargo : VARCHAR(50)
+  nivel_organizacional : SMALLINT
+  genero : VARCHAR(10)
+  estado_civil : VARCHAR(10)
+  data_nascimento : DATE
+  data_admissao : DATE
+  assalariado : BOOLEAN
+  ativo : BOOLEAN
+  horas_ferias : SMALLINT
+  horas_licenca_medica : SMALLINT
+  data_carga : TIMESTAMPTZ
+}
+
+entity "dw.d_departamento" as dep <<dimensao>> {
+  **sk_departamento** : SERIAL <<PK>>
+  --
+  department_id : INT <<U>>
+  nome : VARCHAR(50)
+  grupo : VARCHAR(50)
+  data_carga : TIMESTAMPTZ
+}
+
+entity "dw.f_remuneracao" as fato <<fato>> {
+  **sk_remuneracao** : SERIAL <<PK>>
+  --
+  sk_funcionario : INT <<FK>>
+  sk_departamento : INT <<FK>>
+  sk_turno : INT <<FK>>
+  sk_data_alteracao : INT <<FK>>
+  business_entity_id : INT <<U1>>
+  data_alteracao : TIMESTAMP <<U1>>
+  frequencia_pagamento : SMALLINT
+  ..medidas..
+  valor_hora : NUMERIC(19,4)
+  valor_hora_anterior : NUMERIC(19,4)
+  variacao_percentual : NUMERIC(9,4)
+  salario_anual_estimado : NUMERIC(19,2)
+  eh_reajuste : SMALLINT
+  ..controle..
+  data_modificacao : TIMESTAMP
+  data_carga : TIMESTAMPTZ
+}
+
+entity "dw.d_turno" as tur <<dimensao>> {
+  **sk_turno** : SERIAL <<PK>>
+  --
+  shift_id : INT <<U>>
+  nome : VARCHAR(50)
+  hora_inicio : TIME
+  hora_fim : TIME
+  data_carga : TIMESTAMPTZ
+}
+
+entity "dw.d_calendario" as cal <<dimensao>> {
+  **sk_data** : INT (AAAAMMDD) <<PK>>
+  --
+  data_completa : DATE <<U>>
+  ano : SMALLINT
+  semestre : SMALLINT
+  trimestre : SMALLINT
+  mes : SMALLINT
+  nome_mes : VARCHAR(20)
+  dia : SMALLINT
+  dia_semana : SMALLINT
+  nome_dia_semana : VARCHAR(20)
+  fim_de_semana : BOOLEAN
+}
+
+fun ||--o{ fato
+dep ||--o{ fato
+fato }o--|| tur
+fato }o--|| cal
+
+fun -[hidden]right- fato
+dep -[hidden]down- fun
+@enduml
